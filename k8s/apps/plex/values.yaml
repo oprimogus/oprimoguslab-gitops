@@ -28,10 +28,10 @@ values: |
       CHANGE_CONFIG_DIR_OWNERSHIP: "true"
       # ADVERTISE_IP: "https://plex.oprimoguslab.xyz:443/"
 
-    secrets:
-      - name: PLEX_CLAIM
-        secret: plex
-        key: PLEX_CLAIM
+    # secrets:
+    #   - name: PLEX_CLAIM
+    #     secret: plex
+    #     key: PLEX_CLAIM
 
     service:
       enabled: true
