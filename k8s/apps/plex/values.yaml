@@ -1,0 +1,89 @@
+name: plex
+repoURL: https://oprimogus.github.io/helm-charts
+targetRevision: 0.1.9
+chart: generic-application
+namespace: servarr
+values: |
+    name: plex
+
+    image:
+      repository: plexinc/pms-docker
+      tag: 1.43.6.11212-fa660d0cd
+      pullPolicy: IfNotPresent
+
+    resources:
+      min:
+        cpu: 500m
+        memory: 2Gi
+      max:
+        cpu: 4
+        memory: 8Gi
+      autoscaling:
+        enable: false
+
+    env:
+      TZ: America/Sao_Paulo
+      PLEX_UID: "1000"
+      PLEX_GID: "1000"
+      CHANGE_CONFIG_DIR_OWNERSHIP: "true"
+      # ADVERTISE_IP: "https://plex.oprimoguslab.xyz:443/"
+
+    secrets:
+      - name: PLEX_CLAIM
+        secret: plex
+        key: PLEX_CLAIM
+
+    service:
+      enabled: true
+      type: ClusterIP
+      ports:
+        - name: http
+          port: 32400
+          targetPort: 32400
+          protocol: TCP
+        - name: companion
+          port: 8324
+          targetPort: 8324
+          protocol: TCP
+        - name: dlna-tcp
+          port: 32469
+          targetPort: 32469
+          protocol: TCP
+        - name: dlna-udp
+          port: 1900
+          targetPort: 1900
+          protocol: UDP
+        - name: gdm-1
+          port: 32410
+          targetPort: 32410
+          protocol: UDP
+        - name: gdm-2
+          port: 32412
+          targetPort: 32412
+          protocol: UDP
+        - name: gdm-3
+          port: 32413
+          targetPort: 32413
+          protocol: UDP
+        - name: gdm-4
+          port: 32414
+          targetPort: 32414
+          protocol: UDP
+
+    httpRoute:
+      enabled: true
+      host: plex.oprimoguslab.xyz
+      port: 32400
+
+    persistence:
+      enabled: true
+      volumes:
+        - name: config
+          existingClaim: plex-config
+          mountPath: /config
+        - name: transcode
+          existingClaim: plex-transcode
+          mountPath: /transcode
+        - name: media
+          existingClaim: nas-media-storage
+          mountPath: /media
