@@ -26,7 +26,7 @@ values: |
       PLEX_UID: "1000"
       PLEX_GID: "1000"
       CHANGE_CONFIG_DIR_OWNERSHIP: "true"
-      # ADVERTISE_IP: "https://plex.oprimoguslab.xyz:443/"
+      ADVERTISE_IP: "https://plex.oprimoguslab.xyz:443/"
 
     secrets:
       - name: PLEX_CLAIM
